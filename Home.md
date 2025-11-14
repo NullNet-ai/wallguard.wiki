@@ -26,10 +26,14 @@ Separately, the agents also use distinct methods exposed by the server to submit
   - **TTY** – Command‑line terminal access  
   - **UI** – Graphical remote access (available on some systems)  
   - **MCP** – Special session type used by the MCP module  
+- **Firewall rules creation** - Creates firewall rules and applies them to the system.
 
 **Server capabilities**  
 - gRPC interface for agents to connect to  
 - HTTP API to access from the portal  
 - MCP service for LLMS to connect to  
 
-
+### Supported platform
+- PfSense
+- OpnSense
+- Nftables
