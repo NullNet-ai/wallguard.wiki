@@ -92,7 +92,22 @@ Respons with a unique token:
 }
 ```
 
-#### 5. SSH session proxy
+#### 5. Terminate Remote Access Session
+
+`DELETE` to `/wallguard/api/v1/remote_access`
+
+Terminate remote access session and all open associated tunnels.
+
+```json
+{
+    "session": "<string>",
+}
+```
+
+Where
+- **session**: Remote Access Session token (`device_remote_access_sessions` table)
+
+#### 6. SSH session proxy
 
 `WebSocket` to `/wallguard/gateway/ssh`
 
@@ -110,7 +125,7 @@ For example, If your session token is `0xdeadbeef` and the server domain is `nul
 ws://0xdeadbeef.nullnet.com/wallguard/gateway/ssh
 ```
 
-#### 5. TTY session proxy
+#### 7. TTY session proxy
 
 `WebSocket` to `/wallguard/gateway/tty`
 
@@ -128,7 +143,7 @@ For example, If your session token is `0xdeadbeef` and the server domain is `nul
 ws://0xdeadbeef.nullnet.com/wallguard/gateway/tty
 ```
 
-#### 6. UI Proxy
+#### 8. UI Proxy
 
 The server also acts as a regular HTTP proxy that proxies HTTP into a connected device.
 
@@ -141,7 +156,7 @@ For example, If your session token is `0xdeadbeef` and the server domain is `nul
 http://0xdeadbeef.nullnet.com/
 ```
 
-#### 7. Authorize Device
+#### 9. Authorize Device
 `POST` to `/wallguard/api/v1/authorize_device`
 
 Authorized a pending device.
@@ -154,7 +169,7 @@ Authorized a pending device.
 
 Responds with `200 OK` if the request has been processed successfully.
 
-#### 8. Create Filter Rule:
+#### 10. Create Filter Rule:
 
 `POST` to `/wallguard/rule/filter`
 
@@ -210,7 +225,7 @@ Responds with `200 OK` if the request has been processed successfully.
 
 > NOTE: The server will send a command to the designated client, however, if won't respond with an error if rule creation actually fails.
 
-#### 9. Create NAT Rule
+#### 11. Create NAT Rule
 `POST` to `/wallguard/rule/nat`
 ```json
 {
@@ -264,7 +279,7 @@ Responds with `200 OK` if the request has been processed successfully.
 
 > NOTE: The server will send a command to the designated client; however, it will not respond with an error if rule creation actually fails.
 
-#### 10. Create Alias
+#### 12. Create Alias
 
 `POST` to `/wallguard/alias`
 
