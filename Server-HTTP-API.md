@@ -76,7 +76,10 @@ Request remote access session of the requested type
 {
     "device_id": "<string>",
     "instance_id": "<string>",
-    "session_type": "<string>"
+    "session_type": "<string>",
+    "data": {
+        "service_id": "<string>"
+    }
 }
 ```
 
@@ -84,6 +87,7 @@ Where
 - **device_id**: Device Id. (`devices` table)
 - **instance_id**: Instance Id. (`device_instances` table)
 - **session_type**: session type. Possible values: `ssh`, `tty` or `ui`.
+- **service_id**: service id. Required only for `ui` sessions.
 
 Respons with a unique token:
 ```json
